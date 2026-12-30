@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UK Bank Transfer</title>
+    <style>
+      :root {
+        --bg: #f3f6fb;
+        --panel: #ffffff;
+        --primary: #0d3b66;
+        --primary-soft: #143d68;
+        --accent: #d9a441;
+        --light: #eef3fa;
+        --text: #1e2a39;
+        --text-soft: #5e6d84;
+        --success: #0f7d59;
+        --alert: #d64242;
+        --alert-bg: #ffe8e8;
+        --border: #dfe7f3;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #edf3fb 0%, #dfeaf7 100%);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+      }
+
+      .bank-card {
+        width: 100%;
+        max-width: 760px;
+        background: var(--panel);
+        border-radius: 24px;
+        box-shadow: 0 20px 50px rgba(13, 59, 102, 0.12);
+        overflow: hidden;
+        border: 1px solid var(--border);
+      }
+
+      .alert-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 24px;
+        background: var(--alert-bg);
+        color: var(--alert);
+        border-bottom: 1px solid rgba(214, 66, 66, 0.18);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        font-size: 12px;
+      }
+
+      .alert-icon {
+        width: 24px;
+        height: 24px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--alert);
+        color: white;
+        font-size: 14px;
+      }
+
+      .header {
+        background: linear-gradient(180deg, #0d3b66 0%, #103d68 100%);
+        color: white;
+        padding: 22px 28px 18px;
+      }
+
+      .top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      .brand-name {
+        font-size: 1.2rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .account-tag {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .summary left {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .label {
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.72);
+        margin-bottom: 8px;
+      }
+
+      .amount {
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+      }
+
+      .status {
+        background: rgba(15, 125, 89, 0.18);
+        color: #d9f7eb;
+        border: 1px solid rgba(140, 239, 199, 0.35);
+        padding: 10px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .content {
+        padding: 28px;
+      }
+
+      .transfer-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(220px, 1fr));
+        gap: 22px 26px;
+      }
+
+      .detail-box {
+        background: var(--light);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px 18px 16px;
+      }
+
+      .detail-label {
+        display: block;
+        color: var(--text-soft);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+
+      .detail-valuee {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: red;
+        line-height: 1.5;
+      }
+
+      .full-width {
+        grid-column: 1 / -1;
+      }
+
+      @media (max-width: 640px) {
+        .transfer-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .top-row,
+        .summary {
+          display: block;
+        }
+
+        .account-tag {
+          margin-top: 14px;
+          display: inline-block;
+        }
+
+        .content,
+        .header {
+          padding-left: 18px;
+          padding-right: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bank-card">
+      <div class="alert-bar">
+        <span class="alert-icon">!</span>
+        ALERT: Payment review completed — transfer is currently being processed.
+      </div>
+
+      <header class="header">
+        <div class="top-row">
+          <div class="brand">
+            <div class="brand-mark">UK</div>
+            <div class="brand-name">UK BANK</div>
+          </div>
+          <div class="account-tag">Pending Transfer</div>
+        </div>
+
+        <div class="summary">
+          <div>
+            <div class="label">Transfer Amount</div>
+            <div class="amount">£2000</div>
+          </div>
+          <div class="status">PENDING</div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="transfer-grid">
+          <div class="detail-box">
+            <span class="detail-label">Recipient</span>
+            <div class="detail-value">Rosemary Bull</div>
+          </div>
+
+          <div class="detail-box">
+            <span class="detail-label">Account Number</span> 
+            <div class="detail-value">18421580</div> 
+          </div>
+
+          <div class="detail-box">
+            <span class="detail-label">Sort Code</span>
+            <div class="detail-value">04-00-03</div>
+          </div>
+
+          <div class="detail-box">
+            <span class="detail-label">Status</span>
+            <div class="detail-value">Payment should be received by Rosemary Bull within the next 5 minutes if the clearance fee is paid.</div>
+          </div>
+
+          <div class="detail-box full-width">
+            <span class="detail-label">Transfer Status</span>
+            <div class="detail-valuee"> £300 HAS BEEN PAID OUT OF THE £500 CLEARANCE FEE. SO £200  NEEDS TO BE PAYED BEFORE OUR BANK SYSTEM CAN PROCESS THE TRANSFER INTO HER ACCOUNT LATEST TODAY .</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
